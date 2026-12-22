@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sai Saritha General Kirana Store — Fresh Groceries &amp; Home Delivery</title>
+  <meta name="description" content="Order fresh daily groceries, rice, pulses, spices, and household essentials from your trusted local kirana store on WhatsApp.">
+  <meta name="theme-color" content="#F97316">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sai Saritha General Kirana Store">
+  <meta property="og:description" content="Fresh everyday groceries, honest rates, and doorstep delivery you can rely on.">
+  <meta property="og:image" content="photos/hero-store.webp">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="photos/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="photos/icon-192.png">
+
+  <!-- Fonts with preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json" id="local-business-ld"></script>
+  <script type="module" src="js/main.js"></script>
+  <script>
+    if (window.location.protocol === "file:") {
+      var s = document.createElement("script");
+      s.src = "js/file-fallback.js";
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Demo Ribbon (visible only when CONFIG.demoMode is true) -->
+  <div id="demo-ribbon" class="demo-ribbon" hidden role="note">
+    <span class="demo-ribbon__badge" data-i18n="demoBadge">DEMO</span>
+    <span class="demo-ribbon__text" data-i18n="demoText">Sample store preview — edit js/config.js and connect your Google Sheet to go live.</span>
+  </div>
+
+  <!-- 1. Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brand-link" aria-label="Home">
+        <span class="brand-monogram" id="brand-initials">SS</span>
+        <span class="brand-text">
+          <span class="brand-name" id="header-shop-name">Sai Saritha</span>
+          <span class="brand-sub" id="header-shop-sub">GENERAL KIRANA STORE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#categories" data-i18n="navCategories">Categories</a>
+        <a href="#deals" id="nav-deals-link" data-i18n="navDeals">Deals</a>
+        <a href="#best-sellers" data-i18n="navBestSellers">Best Sellers</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn pill-btn--outline lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+          <span id="lang-toggle-label">తెలుగు</span>
+        </button>
+
+        <button type="button" class="pill-btn pill-btn--soft cart-trigger" id="cart-open-btn" aria-label="Open cart">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12L8.1 12h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 3H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/></svg>
+          <span class="cart-trigger__label" data-i18n="cartBtn">Cart</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+
+        <a href="#products" class="pill-btn pill-btn--whatsapp header-wa-btn" id="header-wa-btn" target="_blank" rel="noopener">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a10 10 0 00-8.65 15.02L2 22l5.12-1.34A10 10 0 1012.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.86 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.31 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+          <span data-i18n="shopOnWa">Shop on WhatsApp</span>
+        </a>
+
+        <button type="button" class="hamburger-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#categories" data-i18n="navCategories">Categories</a>
+        <a href="#deals" id="mobile-nav-deals-link" data-i18n="navDeals">Deals</a>
+        <a href="#best-sellers" data-i18n="navBestSellers">Best Sellers</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="mobile-drawer__actions">
+        <button type="button" class="pill-btn pill-btn--outline lang-toggle" id="mobile-lang-toggle">
+          <span data-i18n="switchLangBtn">తెలుగులోకి మార్చండి</span>
+        </button>
+        <a href="#" class="pill-btn pill-btn--whatsapp" id="mobile-wa-btn" target="_blank" rel="noopener">
+          <span data-i18n="shopOnWa">Shop on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img id="hero-img" src="photos/hero-store.webp" alt="Interior of our neighborhood kirana grocery store" width="1280" height="720" loading="eager" fetchpriority="high">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" id="hero-eyebrow">TRUSTED · KOTHAGUDEM</p>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitleLine1">Your neighborhood</span>
+            <span class="hero-title--accent" data-i18n="heroTitleLine2">kirana, delivered.</span>
+          </h1>
+          <p class="hero-sub" id="hero-subtext">Fresh everyday groceries, honest rates, and doorstep delivery you can rely on.</p>
+
+          <div class="hero-ctas">
+            <a href="#" class="pill-btn pill-btn--whatsapp pill-btn--lg" id="hero-wa-btn" target="_blank" rel="noopener">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a10 10 0 00-8.65 15.02L2 22l5.12-1.34A10 10 0 1012.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.86 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.31 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+              <span data-i18n="shopOnWa">Shop on WhatsApp</span>
+            </a>
+            <a href="tel:+919849344514" class="pill-btn pill-btn--light pill-btn--lg" id="hero-call-btn">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+              <span data-i18n="callNow">Call Now</span>
+            </a>
+            <a href="#products" class="pill-btn pill-btn--ghost pill-btn--lg" data-i18n="browseCatalog">Browse Store</a>
+          </div>
+
+          <div class="hero-badges" aria-label="Store highlights">
+            <div class="float-badge">
+              <span class="float-badge__dot float-badge__dot--green" aria-hidden="true"></span>
+              <div>
+                <strong data-i18n="badgeFreshTitle">Fresh Daily</strong>
+                <span data-i18n="badgeFreshSub">Hand-checked staples</span>
+              </div>
+            </div>
+            <div class="float-badge">
+              <span class="float-badge__dot float-badge__dot--orange" aria-hidden="true"></span>
+              <div>
+                <strong data-i18n="badgeDeliveryTitle">Home Delivery</strong>
+                <span id="badge-delivery-area">Across Kothagudem</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Stats Row: rendered ONLY when CONFIG.showStats && CONFIG.stats.length > 0 -->
+        <div class="hero-stats" id="hero-stats" hidden></div>
+      </div>
+    </section>
+
+    <!-- 3. Why Choose Us -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="whyEyebrow">WHY CHOOSE US</p>
+          <h2 class="section-title" data-i18n="whyTitle">Groceries done the honest way</h2>
+        </div>
+
+        <div class="why-grid" id="why-grid">
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13.66 7C13.1 5.82 11.9 5 10.5 5H6V3h12v2h-3.26c.48.58.84 1.26 1.05 2H18v2h-2.02c-.25 2.8-2.61 5-5.48 5h-.73l6.73 7h-2.77L7 14v-2h3.5c1.76 0 3.22-1.3 3.46-3H6V7h7.66z"/></svg>
+            </div>
+            <h3 data-i18n="why1Title">Affordable Prices</h3>
+            <p data-i18n="why1Desc">Honest, everyday low pricing with clear discounts below MRP on staples.</p>
+          </article>
+
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+            </div>
+            <h3 data-i18n="why2Title">Fresh Products</h3>
+            <p data-i18n="why2Desc">Carefully checked grains, pulses, and spices restocked regularly.</p>
+          </article>
+
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44a1 1 0 01-.98 0l-7.9-4.44A.99.99 0 013 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44a1 1 0 01.98 0l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L6.04 7.5 12 10.85l5.96-3.35L12 4.15zM5 15.91l6 3.38v-6.71L5 9.21v6.7zm14 0v-6.7l-6 3.37v6.71l6-3.38z"/></svg>
+            </div>
+            <h3 data-i18n="why3Title">Bulk Orders</h3>
+            <p data-i18n="why3Desc">Fair wholesale rates for hotels, tea stalls, hostels, and family functions.</p>
+          </article>
+
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2a3 3 0 006 0h6a3 3 0 006 0h2v-5l-3-4zM6 18.5A1.5 1.5 0 014.5 17 1.5 1.5 0 016 15.5 1.5 1.5 0 017.5 17 1.5 1.5 0 016 18.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9a1.5 1.5 0 01-1.5-1.5 1.5 1.5 0 011.5-1.5 1.5 1.5 0 011.5 1.5 1.5 1.5 0 01-1.5 1.5z"/></svg>
+            </div>
+            <h3 data-i18n="why4Title">Fast Delivery</h3>
+            <p id="why4-desc">Quick doorstep delivery across your local neighborhood and nearby areas.</p>
+          </article>
+
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <h3 data-i18n="why5Title">Personal Care</h3>
+            <p data-i18n="why5Desc">Pack your exact monthly list with transparent weights and friendly service.</p>
+          </article>
+
+          <article class="card why-card reveal">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <h3 data-i18n="why6Title">Genuine Brands</h3>
+            <p data-i18n="why6Desc">Trusted household brands and clean loose staples packed safely.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Shop by Category -->
+    <section class="section section--tinted" id="categories">
+      <div class="container">
+        <div class="section-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="catEyebrow">BROWSE AISLES</p>
+            <h2 class="section-title" data-i18n="catTitle">Shop by Category</h2>
+            <p class="section-sub" data-i18n="catSub">Tap a category tile to jump directly to products, or search what you need.</p>
+          </div>
+          <div class="search-wrap">
+            <label for="category-search" class="sr-only" data-i18n="searchLabel">Search groceries</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="search" id="category-search" class="search-input" placeholder="Search rice, dal, oil, tea..." data-i18n-placeholder="searchPlaceholder">
+          </div>
+        </div>
+
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Products Catalog -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="prodEyebrow">FRESH STOCK &amp; RATES</p>
+            <h2 class="section-title" data-i18n="prodTitle">Store Catalog</h2>
+            <p class="section-sub" id="products-status-line" data-i18n="prodSub">Add items to your cart and send your order directly on WhatsApp.</p>
+          </div>
+          <div class="catalog-tools">
+            <div class="search-wrap">
+              <label for="product-search" class="sr-only" data-i18n="searchLabel">Search groceries</label>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="search" id="product-search" class="search-input" placeholder="Search rice, dal, oil, tea..." data-i18n-placeholder="searchPlaceholder">
+            </div>
+          </div>
+        </div>
+
+        <div class="chips-bar" id="category-chips" role="tablist" aria-label="Filter products by category"></div>
+
+        <div class="catalog-meta">
+          <span id="products-count-label"></span>
+          <button type="button" class="text-btn" id="reset-filters-btn" hidden data-i18n="resetFilters">Show all products</button>
+        </div>
+
+        <!-- Loading Skeletons -->
+        <div class="products-grid" id="products-skeleton" aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+        <div class="empty-state card" id="products-empty" hidden>
+          <p data-i18n="noProductsFound">No matching groceries found. Try another search or clear filters.</p>
+          <button type="button" class="pill-btn pill-btn--primary" id="empty-reset-btn" data-i18n="resetFilters">Show all products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Daily Deals (auto-hidden if no active unexpired deals exist) -->
+    <section class="section section--warm" id="deals" hidden>
+      <div class="container">
+        <div class="section-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="dealsEyebrow">SPECIAL OFFERS</p>
+            <h2 class="section-title" data-i18n="dealsTitle">Daily Deals</h2>
+            <p class="section-sub" data-i18n="dealsSub">Limited-time savings on fresh household favorites.</p>
+          </div>
+          <div class="countdown-pill" id="deals-countdown" hidden>
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <span id="deals-countdown-text"></span>
+          </div>
+        </div>
+
+        <div class="products-grid products-grid--deals" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Best Sellers -->
+    <section class="section" id="best-sellers" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="bestEyebrow">CUSTOMER FAVORITES</p>
+          <h2 class="section-title" data-i18n="bestTitle">Best Sellers</h2>
+          <p class="section-sub" data-i18n="bestSub">Most reordered staples from neighborhood kitchens.</p>
+        </div>
+        <div class="products-grid" id="bestsellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Smart Shopping List -->
+    <section class="section section--tinted" id="shopping-list">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="listEyebrow">SMART SHOPPING LIST</p>
+          <h2 class="section-title" data-i18n="listTitle">Build your order in seconds</h2>
+          <p class="section-sub" data-i18n="listSub">Prefer typing your monthly list? Add items below and send directly to our WhatsApp.</p>
+        </div>
+
+        <div class="card list-builder-card reveal">
+          <form class="list-builder-form" id="list-form">
+            <label for="list-item-input" class="sr-only" data-i18n="listInputLabel">Item and quantity</label>
+            <input type="text" id="list-item-input" class="text-input" placeholder="e.g. Sona Masoori Rice 25kg" data-i18n-placeholder="listPlaceholder" autocomplete="off">
+            <button type="submit" class="pill-btn pill-btn--primary" data-i18n="listAddBtn">+ Add</button>
+          </form>
+
+          <ul class="shopping-list-items" id="list-items"></ul>
+          <p class="list-empty-msg" id="list-empty-msg" data-i18n="listEmpty">Your list is empty. Add a few items to get started.</p>
+
+          <div class="list-builder-footer">
+            <button type="button" class="text-btn" id="list-clear-btn" hidden data-i18n="listClear">Clear list</button>
+            <button type="button" class="pill-btn pill-btn--whatsapp pill-btn--lg list-send-btn" id="list-wa-btn">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              <span data-i18n="sendOrderWa">Send Order on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Payments -->
+    <section class="section" id="payments">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="payEyebrow">PAYMENTS</p>
+          <h2 class="section-title" data-i18n="payTitle">Pay the way you like</h2>
+        </div>
+        <div class="payments-grid" id="payments-grid"></div>
+      </div>
+    </section>
+
+    <!-- 10. Delivery -->
+    <section class="section section--tinted" id="delivery">
+      <div class="container">
+        <div class="delivery-split">
+          <div class="delivery-photo-card reveal">
+            <img id="delivery-img" src="photos/delivery-service.webp" alt="Friendly local delivery person holding a basket of fresh Indian groceries" width="800" height="600" loading="lazy">
+          </div>
+
+          <div class="delivery-details reveal">
+            <p class="eyebrow" data-i18n="delivEyebrow">DELIVERY</p>
+            <h2 class="section-title" data-i18n="delivTitle">Fast, friendly &amp; flexible</h2>
+
+            <div class="delivery-cards">
+              <article class="card delivery-card">
+                <div class="icon-tile icon-tile--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2a3 3 0 006 0h6a3 3 0 006 0h2v-5l-3-4zM6 18.5A1.5 1.5 0 014.5 17 1.5 1.5 0 016 15.5 1.5 1.5 0 017.5 17 1.5 1.5 0 016 18.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9a1.5 1.5 0 01-1.5-1.5 1.5 1.5 0 011.5-1.5 1.5 1.5 0 011.5 1.5 1.5 1.5 0 01-1.5 1.5z"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="delivHomeTitle">Home Delivery</h3>
+                  <p id="delivery-home-desc"></p>
+                </div>
+              </article>
+
+              <article class="card delivery-card">
+                <div class="icon-tile icon-tile--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="delivPickupTitle">Store Pickup</h3>
+                  <p id="delivery-pickup-desc"></p>
+                </div>
+              </article>
+
+              <article class="card delivery-card">
+                <div class="icon-tile icon-tile--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44a1 1 0 01-.98 0l-7.9-4.44A.99.99 0 013 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44a1 1 0 01.98 0l7.9 4.44c.32.17.53.5.53.88v9z"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="delivBulkTitle">Bulk &amp; Function Orders</h3>
+                  <p data-i18n="delivBulkDesc">Special wholesale packing for hotels, hostels, tea stalls, and family events.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Testimonials (rendered ONLY when CONFIG.showTestimonials && CONFIG.testimonials.length > 0) -->
+    <section class="section" id="testimonials" hidden>
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="testEyebrow">TESTIMONIALS</p>
+          <h2 class="section-title" data-i18n="testTitle">What our customers say</h2>
+        </div>
+
+        <div class="testimonial-wrap reveal">
+          <div class="card testimonial-card" aria-live="polite" id="testimonial-card"></div>
+          <div class="testimonial-controls">
+            <button type="button" class="circle-icon-btn" id="test-prev-btn" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <div class="testimonial-dots" id="test-dots"></div>
+            <button type="button" class="circle-icon-btn" id="test-next-btn" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. About / Our Story -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-split">
+          <div class="about-copy reveal">
+            <p class="eyebrow" data-i18n="aboutEyebrow">OUR STORY</p>
+            <h2 class="section-title" id="about-heading">Sai Saritha General Kirana Store</h2>
+            <p class="about-lead" id="about-p1" data-i18n="aboutP1">A neighborhood grocery and general store serving households, small hotels, tea stalls, and tiffin centers with daily kitchen essentials.</p>
+            <p class="about-body" data-i18n="aboutP2">We focus on clean staples, honest weights, fair everyday prices, and personal service that makes monthly grocery shopping simple.</p>
+          </div>
+
+          <div class="about-values reveal">
+            <article class="value-row">
+              <span class="value-num" aria-hidden="true">01</span>
+              <div>
+                <h3 data-i18n="val1Title">Honest Pricing</h3>
+                <p data-i18n="val1Desc">Fair, transparent rates on every essential — no surprises at billing.</p>
+              </div>
+            </article>
+            <article class="value-row">
+              <span class="value-num" aria-hidden="true">02</span>
+              <div>
+                <h3 data-i18n="val2Title">Friendly Service</h3>
+                <p data-i18n="val2Desc">Warm, personal care where your monthly list is packed accurately.</p>
+              </div>
+            </article>
+            <article class="value-row">
+              <span class="value-num" aria-hidden="true">03</span>
+              <div>
+                <h3 data-i18n="val3Title">Dependable Delivery</h3>
+                <p data-i18n="val3Desc">On-time doorstep delivery or quick store pickup whenever you need it.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Contact -->
+    <section class="section section--tinted" id="contact">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="contactEyebrow">GET IN TOUCH</p>
+          <h2 class="section-title" data-i18n="contactTitle">Visit us or send a message</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <article class="card contact-card">
+              <div class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="contactAddressLabel">STORE ADDRESS</span>
+                <p class="contact-val" id="contact-address">Nethaji Market, Kothagudem, Telangana 507101</p>
+              </div>
+            </article>
+
+            <a class="card contact-card contact-card--link" id="contact-phone-link" href="tel:+919849344514">
+              <div class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="contactPhoneLabel">PHONE (TAP TO CALL)</span>
+                <p class="contact-val" id="contact-phone">+91 98493 44514</p>
+              </div>
+            </a>
+
+            <a class="card contact-card contact-card--link" id="contact-wa-link" href="#" target="_blank" rel="noopener">
+              <div class="icon-tile icon-tile--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.03 2a10 10 0 00-8.65 15.02L2 22l5.12-1.34A10 10 0 1012.03 2z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="contactWaLabel">WHATSAPP</span>
+                <p class="contact-val" id="contact-wa">+91 99895 06850</p>
+              </div>
+            </a>
+
+            <article class="card contact-card">
+              <div class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="contactHoursLabel">BUSINESS HOURS</span>
+                <p class="contact-val" id="contact-hours">Mon – Sun · 7:00 AM – 10:00 PM</p>
+              </div>
+            </article>
+
+            <div class="map-card card" id="map-card">
+              <iframe id="maps-iframe" title="Store location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <a id="maps-external-link" class="pill-btn pill-btn--light map-open-btn" target="_blank" rel="noopener" data-i18n="openInMaps">Open in Maps</a>
+            </div>
+          </div>
+
+          <div class="card contact-form-card reveal">
+            <h3 data-i18n="contactFormHeading">Send us a WhatsApp inquiry</h3>
+            <p class="contact-form-sub" data-i18n="contactFormSub">Ask about bulk rates, item availability, or home delivery timing.</p>
+            <form id="contact-form" class="contact-form">
+              <div class="field">
+                <label for="contact-name" data-i18n="yourName">Your Name</label>
+                <input type="text" id="contact-name" class="text-input" required placeholder="Your Name" data-i18n-placeholder="yourName">
+              </div>
+              <div class="field">
+                <label for="contact-phone-input" data-i18n="phoneNumber">Phone Number</label>
+                <input type="tel" id="contact-phone-input" class="text-input" required placeholder="Phone Number" data-i18n-placeholder="phoneNumber">
+              </div>
+              <div class="field">
+                <label for="contact-message" data-i18n="howCanWeHelp">How can we help you?</label>
+                <textarea id="contact-message" class="text-input text-area" rows="4" required placeholder="How can we help you?" data-i18n-placeholder="howCanWeHelp"></textarea>
+              </div>
+              <button type="submit" class="pill-btn pill-btn--primary pill-btn--lg btn-block">
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                <span data-i18n="sendMessage">Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand--footer">
+          <span class="brand-monogram" id="footer-initials">SS</span>
+          <span class="brand-text">
+            <span class="brand-name" id="footer-shop-name">Sai Saritha</span>
+            <span class="brand-sub" id="footer-shop-sub">GENERAL KIRANA STORE</span>
+          </span>
+        </div>
+        <p class="footer-tagline" id="footer-tagline"></p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="quickLinks">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#categories" data-i18n="navCategories">Categories</a></li>
+          <li><a href="#products" data-i18n="browseCatalog">Browse Store</a></li>
+          <li><a href="#shopping-list" data-i18n="listEyebrow">Smart Shopping List</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="storeInfo">Store Details</h3>
+        <p class="footer-detail" id="footer-address"></p>
+        <p class="footer-detail" id="footer-hours"></p>
+        <p class="footer-updated" id="prices-updated"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p id="footer-copy"></p>
+    </div>
+  </footer>
+
+  <!-- Slide-in Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="cart-drawer__head">
+      <div>
+        <h2 id="cart-drawer-title" data-i18n="cartTitle">Your Basket</h2>
+        <p class="cart-drawer__sub" id="cart-drawer-sub"></p>
+      </div>
+      <button type="button" class="circle-icon-btn" id="cart-close-btn" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body">
+      <div id="cart-empty-state" class="cart-empty">
+        <p data-i18n="cartEmpty">Your basket is empty. Add groceries from the catalog to order on WhatsApp.</p>
+        <a href="#products" class="pill-btn pill-btn--primary" id="cart-browse-btn" data-i18n="browseCatalog">Browse Store</a>
+      </div>
+
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <div class="cart-summary" id="cart-summary" hidden>
+        <div class="summary-row">
+          <span data-i18n="subtotal">Subtotal</span>
+          <strong id="cart-subtotal">₹0</strong>
+        </div>
+        <div class="summary-row">
+          <span data-i18n="deliveryFee">Delivery Charge</span>
+          <strong id="cart-delivery-fee">₹0</strong>
+        </div>
+        <p class="summary-note" id="cart-min-order-note" hidden></p>
+        <div class="summary-row summary-row--total">
+          <span data-i18n="estimatedTotal">Estimated Total</span>
+          <strong id="cart-total">₹0</strong>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+          <h3 class="checkout-heading" data-i18n="checkoutDetails">Delivery &amp; Order Details</h3>
+
+          <div class="segmented" role="radiogroup" aria-label="Order type">
+            <label class="segmented__option">
+              <input type="radio" name="orderType" value="delivery" checked>
+              <span data-i18n="modeDelivery">Home Delivery</span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="orderType" value="pickup">
+              <span data-i18n="modePickup">Store Pickup</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="checkout-name" data-i18n="yourName">Your Name</label>
+            <input type="text" id="checkout-name" class="text-input" required placeholder="Your Name" data-i18n-placeholder="yourName">
+          </div>
+          <div class="field">
+            <label for="checkout-phone" data-i18n="phoneNumber">Phone Number</label>
+            <input type="tel" id="checkout-phone" class="text-input" required placeholder="10-digit mobile number" data-i18n-placeholder="phonePlaceholder">
+          </div>
+          <div class="field" id="checkout-address-field">
+            <label for="checkout-address" data-i18n="deliveryAddress">Delivery Address</label>
+            <textarea id="checkout-address" class="text-input text-area" rows="2" placeholder="House no, street, landmark" data-i18n-placeholder="addressPlaceholder"></textarea>
+          </div>
+          <div class="field">
+            <label for="checkout-payment" data-i18n="paymentMode">Payment Mode</label>
+            <select id="checkout-payment" class="text-input"></select>
+          </div>
+          <div class="field">
+            <label for="checkout-note" data-i18n="orderNote">Note (Optional)</label>
+            <input type="text" id="checkout-note" class="text-input" placeholder="e.g. Call before arriving" data-i18n-placeholder="notePlaceholder">
+          </div>
+
+          <button type="submit" class="pill-btn pill-btn--whatsapp pill-btn--lg btn-block" id="checkout-wa-btn">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a10 10 0 00-8.65 15.02L2 22l5.12-1.34A10 10 0 1012.03 2z"/></svg>
+            <span data-i18n="sendOrderWa">Send Order on WhatsApp</span>
+          </button>
+
+          <button type="button" class="text-btn btn-block" id="cart-clear-btn" data-i18n="clearCart">Clear Basket</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-card__head">
+        <h3 id="qr-modal-title" data-i18n="scanQrTitle">Scan &amp; Pay via UPI</h3>
+        <button type="button" class="circle-icon-btn" id="qr-close-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div id="qr-modal-body" class="qr-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Cart Bar -->
+  <button type="button" class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+    <span id="mobile-cart-summary">0 items · ₹0</span>
+    <span class="mobile-cart-bar__cta" data-i18n="viewCart">View Basket →</span>
+  </button>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-fabs">
+    <button type="button" class="fab fab--top" id="fab-top" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </button>
+    <a href="#" class="fab fab--wa" id="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a10 10 0 00-8.65 15.02L2 22l5.12-1.34A10 10 0 1012.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.86 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.31 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
