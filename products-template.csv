@@ -1,0 +1,10 @@
+id,name_en,name_te,category,unit,price,mrp,in_stock,image,is_deal,deal_valid_till,is_bestseller
+RICE01,"Sona Masoori Rice (Old Crop)",సోనా మసూరి బియ్యం (పాతది),Rice & Grains,25 kg Bag,1380,1520,TRUE,,TRUE,2026-12-28,TRUE
+DAL01,"Toor Dal (Kandi Pappu, Grade A)",కందిపప్పు,Dal & Pulses,1 kg,158,180,TRUE,,TRUE,2026-12-25,TRUE
+OIL01,Freedom Refined Sunflower Oil,ఫ్రీడమ్ సన్‌ఫ్లవర్ నూనె,Cooking Oil & Ghee,1 L Pouch,142,165,TRUE,,TRUE,2026-12-31,TRUE
+SPC01,Guntur Chilli Powder (Mirchi),గుంటూరు కారం పొడి,Spices & Masala,500 g,165,195,TRUE,,FALSE,,TRUE
+ATT01,Aashirvaad Whole Wheat Atta,ఆశీర్వాద్ గోధుమ పిండి,"Atta, Flour & Sugar",5 kg,255,285,TRUE,,TRUE,2026-12-26,TRUE
+DAI01,Red Label Tea Dust,రెడ్ లేబుల్ టీ పొడి,"Tea, Coffee & Dairy",500 g,248,275,TRUE,,FALSE,,TRUE
+SNK01,Parle-G Gold Biscuits Family Pack,పార్లే-జీ గోల్డ్ బిస్కెట్లు,Snacks & Biscuits,400 g,48,55,TRUE,,FALSE,,FALSE
+HHD01,Surf Excel Easy Wash Detergent,సర్ఫ్ ఎక్సెల్ డిటర్జెంట్,Household & Care,1 kg,136,152,TRUE,,FALSE,,FALSE
+RICE06,Brown Basmati Rice,బ్రౌన్ బాస్మతి బియ్యం,Rice & Grains,1 kg,145,165,FALSE,,FALSE,,FALSE
